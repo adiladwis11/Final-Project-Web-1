@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title>Calculator</title>
+
+  <style>
+    body {
+      background-color: #F6C9B5; 
+    }
+  </style>
+</head>
+
+<!-- NAVBAR -->
+<header class="bg-[#E7A58C] text-black shadow-md sticky top-0 z-20">
+  <nav class="max-w-4xl mx-auto flex items-center justify-center gap-10 py-4 text-lg font-semibold">
+      <a href="index.html" class="hover:text-black">Home</a>
+      <a href="about.html" class="hover:text-black">About</a>
+      <a href="gallery.html" class="hover:text-black">Gallery</a>
+      <a href="calculator.html" class="underline font-bold">Calculator</a>
+      <a href="registration.html" class="hover:text-black">Registration</a>
+  </nav>
+</header>
+
+<body class="text-black">
+
+  <!-- JUDUL -->
+  <h1 class="text-center text-3xl font-bold py-6 bg-[#E7A58C] text-black shadow-lg">
+    Calculator
+  </h1>
+
+  <!-- CARD -->
+  <main class="w-[92vw] max-w-md bg-[#F3B49B] p-6 rounded-xl shadow-xl border border-black/20 mx-auto mt-8"
+        aria-label="kalkulator">
+
+    <input id="display"
+           type="text"
+           readonly
+           class="w-full h-16 p-4 text-right text-2xl rounded-xl bg-white border border-black/20 font-semibold text-black shadow-inner">
+
+    <section id="tombol2"
+      class="grid grid-cols-4 gap-3 mt-6">
+
+      <!-- Tombol angka -->
+      <button data-val="7" class="btn bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">7</button>
+      <button data-val="8" class="btn bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">8</button>
+      <button data-val="9" class="btn bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">9</button>
+      <button data-val="/" class="btn-op bg-[#E7A58C] hover:opacity-80 h-16 rounded-xl shadow font-bold">/</button>
+
+      <button data-val="4" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">4</button>
+      <button data-val="5" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">5</button>
+      <button data-val="6" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">6</button>
+      <button data-val="*" class="bg-[#E7A58C] hover:opacity-80 h-16 rounded-xl shadow font-bold">*</button>
+
+      <button data-val="1" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">1</button>
+      <button data-val="2" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">2</button>
+      <button data-val="3" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">3</button>
+      <button data-val="-" class="bg-[#E7A58C] hover:opacity-80 h-16 rounded-xl shadow font-bold">-</button>
+
+      <button data-val="0" class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">0</button>
+      <button data-val="." class="bg-white hover:bg-gray-200 h-16 rounded-xl shadow font-bold">.</button>
+
+      <button id="clear"
+              data-action="clear"
+              class="bg-red-300 hover:bg-red-400 text-black font-bold rounded-xl h-16 shadow">
+        C
+      </button>
+
+      <button data-val="+" class="bg-[#E7A58C] hover:opacity-80 h-16 rounded-xl shadow font-bold">+</button>
+
+      
+      <button id="equal"
+        data-action="equal"
+        class="col-span-4 bg-[#E7A58C] hover:opacity-80 text-black font-bold rounded-xl h-20 shadow-lg">
+        =
+      </button>
+    </section>
+
+    <marquee class="mt-4 text-black font-semibold">
+      Aplikasi kalkulator ini dibuat oleh Adila Dwi Septiani dengan NIM 2482002
+    </marquee>
+
+  </main>
+
+  <!-- SCRIPT -->
+  <script>
+    const screen = document.getElementById("display");
+    const keys = document.getElementById("tombol2");
+
+    function appendToScreen(char) {
+      if (screen.value === "0" && /[0-9]/.test(char)) {
+        screen.value = char;
+      } else {
+        screen.value += char;
+      }
+    }
+
+    keys.addEventListener("click", (e) => {
+      const btn = e.target.closest("button");
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const value = btn.dataset.val;
+
+      if (action === "clear") {
+        screen.value = "0";
+        return;
+      }
+
+      if (action === "equal") {
+        try {
+          screen.value = String(eval(screen.value));
+        } catch {
+          screen.value = "Error";
+        }
+        return;
+      }
+
+      appendToScreen(value);
+    });
+  </script>
+
+  <footer class="mt-12 pb-8 text-center text-sm text-black">
+    © Adila Dwi Septiani. Sistem Informasi. Universitas Advent Indonesia
+  </footer>
+
+</body>
+</html>
